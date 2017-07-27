@@ -18,7 +18,7 @@
 }
 ```
 <small>　　会报错，因为执行 ```self.mutableArray_copy = mutableArray;``` 时候会调用mutableArray_copy的copy方法，默认copy方法类似 ```_mutableArray_copy = [mutableArray_copy copy];``` 结果变成NSArray，执行addObject方法是会报错。</small>
-# strong
+## strong
 <small>　　</small>
 ## weak
 <small>　　</small>
