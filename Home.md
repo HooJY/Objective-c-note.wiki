@@ -1,7 +1,7 @@
 ## @property关键字
 ### assign
-<small>　　不参与内存管理（不更改引用计数），用来修饰基本数据类型（int，BOOL，NSIntenger等），用来修饰对象会造成野指针，赋值开辟空间结束后会被释放，指针仍存在，造成野指针。</small>
-<small>　　OC基本数据类型：```short``` ```int``` ```char``` ```long``` ```unsigned int``` ```unsigned short``` ```unsigned long``` ```long long``` ```NSIntenger``` ```NSUINtenger``` ```float``` ```double```</small>
+　　不参与内存管理（不更改引用计数），用来修饰基本数据类型（int，BOOL，NSIntenger等），用来修饰对象会造成野指针，赋值开辟空间结束后会被释放，指针仍存在，造成野指针。</small>
+<small>　　OC基本数据类型：```short``` ```int``` ```char``` ```long``` ```unsigned int``` ```unsigned short``` ```unsigned long``` ```long long``` ```NSIntenger``` ```NSUINtenger``` ```float``` ```double```
 ### copy
 <small>　　新开辟一块内存空间，引用计数+1（深拷贝），copy常用来修饰NSString，NSArray，NSDictionay，NSData因为他们有对应的可变类型，防止无意间改变改变对象。copy跟strong、retain互斥。一般不要把copy用来修饰NSMutablexxx等可变类型（如下例子）</small>
 ```
