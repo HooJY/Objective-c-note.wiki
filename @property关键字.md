@@ -9,15 +9,87 @@
 @end
 
 @implementation ViewController
-- (void)viewDidLoad {
+ - (void)viewDidLoad {
 
     [super viewDidLoad];
-    NSMutableArray *mutableArray = [NSMutableArray arrayWithObject:@"哈哈"];
+    NSMutableArray *mutableArray = [NSMutableArray arrayWithObject:@"你好吗？"];
     self.mutableArray_copy = mutableArray;
-    [self.mutableArray_copy addObject:@"呵呵"];
+    [self.mutableArray_copy addObject:@"你好"];
 }
 ```
 <small>　　会报错，因为执行 ```self.mutableArray_copy = mutableArray;``` 时候会调用mutableArray_copy的copy方法，默认copy方法类似 ```_mutableArray_copy = [mutableArray_copy copy];``` 结果变成NSArray，执行addObject方法是会报错。</small>
+　　<small>●当用可变类型来给不可变类型赋值时，copy修饰的属性会新开辟空间引用计数+1，用不可变类型赋值时，不会开辟新空间，直接引用计数+1（如下例）</small>
+```
+@interface viewCOntroller ()
+
+@property (nonatomic, strong) NSString *strongString;
+@property (nonatomic, copy) NSString *copyedString;
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self test];
+}
+
+- (void)test {
+    NSString *string = [NSString stringWithFormat:@"abc"];
+    
+    self.strongString = string;
+    self.copyedString = string;
+    
+    NSLog(@"origin string : %p", string);
+    NSLog(@"strong string : %p", _strongString);
+    NSLog(@"copyed string : %p", _copyedString);
+}
+
+@end
+```
+<small>输出结果：
+origin string : 0xa000000006362613
+strong string : 0xa000000006362613
+copyed string : 0xa000000006362613
+</small>
+
+```
+@interface viewCOntroller ()
+
+@property (nonatomic, strong) NSString *strongString;
+@property (nonatomic, copy) NSString *copyedString;
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self test];
+}
+
+- (void)test {
+  NSMutableString *string = [NSMutableString stringWithFormat:@"abc"];
+  self.strongString = string;
+  self.copyedString = string;
+  NSLog(@"origin string : %p", string);
+  NSLog(@"strong string : %p", _strongString);
+  NSLog(@"copyed string : %p", _copyedString);
+  
+  [string appendString:@"22222"];
+  NSLog(@"origin string: %p , %@", string, string);
+  NSLog(@"strong string: %p , %@", _strongString, _strongString);
+  NSLog(@"copy string  : %p , %@", _copyedString, _copyedString);
+}
+```
+<small>输出结果：
+origin string : 0x618000262580
+strong string : 0x618000262580
+copyed string : 0xa000000006362613
+origin string: 0x618000262580 , abc22222
+strong string: 0x618000262580 , abc22222
+copy string  : 0xa000000006362613 , abc
+</small>
 #### strong
 <small>　　强引用，使用引用计数，对象销毁后指针不会被置为空。</small>
 #### weak
