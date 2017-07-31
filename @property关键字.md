@@ -48,8 +48,11 @@
 @end
 ```
 <small>输出结果：
+
 origin string : 0xa000000006362613
+
 strong string : 0xa000000006362613
+
 copyed string : 0xa000000006362613
 </small>
 
@@ -83,11 +86,17 @@ copyed string : 0xa000000006362613
 }
 ```
 <small>输出结果：
+
 origin string : 0x618000262580
+
 strong string : 0x618000262580
+
 copyed string : 0xa000000006362613
+
 origin string: 0x618000262580 , abc22222
+
 strong string: 0x618000262580 , abc22222
+
 copy string  : 0xa000000006362613 , abc
 </small>
 #### strong
