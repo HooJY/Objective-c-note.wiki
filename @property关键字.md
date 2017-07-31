@@ -18,17 +18,19 @@
 }
 ```
 <small>　　会报错，因为执行 ```self.mutableArray_copy = mutableArray;``` 时候会调用mutableArray_copy的copy方法，默认copy方法类似 ```_mutableArray_copy = [mutableArray_copy copy];``` 结果变成NSArray，执行addObject方法是会报错。</small>
-## strong
+#### strong
+<small>　　强引用，使用引用计数，对象销毁后指针不会被置为空。</small>
+#### weak
+<small>　　弱引用，不使用引用计数，可以防止引用循环，delegate一般也用weak修饰
+　　· weak和assign区别：对象销毁后后，weak修饰的指针会置为空。
+</small>
+#### nonatomic
+<small>　　非原子，不会生成线程安全代码，属性可以同时被多个线程访问，访问速度快。</small>
+#### atomic
+<small>　　保证原子性，只有一个线程可以访问属性，线程安全（不能保证绝对的线程安全），但是访问速度慢。</small>
+#### retain
+<small>　　与strong对应，使用引用计数，计数为0会释放对象。</small>
+#### readonly
 <small>　　</small>
-## weak
-<small>　　</small>
-## nonatomic
-<small>　　</small>
-## atomic
-<small>　　</small>
-## retain
-<small>　　</small>
-## readonly
-<small>　　</small>
-## readwrite
+#### readwrite
 <small>　　</small>
