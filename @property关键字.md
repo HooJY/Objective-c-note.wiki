@@ -112,6 +112,6 @@ copy string  : 0xa000000006362613 , abc
 #### retain
 <small>　　与strong对应，使用引用计数，计数为0会释放对象。</small>
 #### readonly
-<small>　　</small>
+<small>　　不会自动生成setter方法，的手动写set方法才可以赋值。</small>
 #### readwrite
-<small>　　</small>
+<small>　　会自动生成setter、getter方法，属性默认都是readwrite。</small>
