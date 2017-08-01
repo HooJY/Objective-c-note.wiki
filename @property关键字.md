@@ -99,19 +99,19 @@ strong string: 0x618000262580 , abc22222
 
 copy string  : 0xa000000006362613 , abc
 </small>
-#### strong
+## strong
 <small>　　强引用，使用引用计数，对象销毁后指针不会被置为空。</small>
-#### weak
+## weak
 <small>　　弱引用，不使用引用计数，可以防止引用循环，delegate一般也用weak修饰
 　　· weak和assign区别：对象销毁后后，weak修饰的指针会置为空。
 </small>
-#### nonatomic
+## nonatomic
 <small>　　非原子，不会生成线程安全代码，属性可以同时被多个线程访问，访问速度快。</small>
-#### atomic
+## atomic
 <small>　　保证原子性，只有一个线程可以访问属性，线程安全（不能保证绝对的线程安全），但是访问速度慢。</small>
-#### retain
+## retain
 <small>　　与strong对应，使用引用计数，计数为0会释放对象。</small>
-#### readonly
+## readonly
 <small>　　不会自动生成setter方法，的手动写set方法才可以赋值。</small>
-#### readwrite
+## readwrite
 <small>　　会自动生成setter、getter方法，属性默认都是readwrite。</small>
